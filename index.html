@@ -1,1 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unpublished Module</title>
 
+<style>
+:root {
+  --green: #087b40;
+  --dark-green: #056332;
+  --background: #f2f3f2;
+  --border: #d9ded9;
+  --text: #292929;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.65;
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 16px 24px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+main {
+  max-width: 900px;
+  margin: 28px auto;
+  padding: 0 16px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 26px;
+  margin-bottom: 18px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.koala {
+  width: 145px;
+  max-width: 30%;
+  height: auto;
+}
+
+h1 {
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 0 0 18px;
+}
+
+h3 {
+  font-size: 19px;
+  margin-top: 24px;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 15px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.detail {
+  text-align: center;
+}
+
+.detail-label {
+  display: block;
+  font-size: 14px;
+  color: #555;
+}
+
+.detail-value {
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.start {
+  text-align: center;
+}
+
+.flag {
+  display: inline-block;
+  vertical-align: middle;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  color: var(--green);
+}
+
+.start h2 {
+  color: var(--dark-green);
+}
+
+.coordinates {
+  font-size: clamp(18px, 4.5vw, 27px);
+  font-weight: bold;
+  margin: 16px 0 24px;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 12px auto;
+  padding: 13px 18px;
+  border: 2px solid var(--green);
+  border-radius: 5px;
+  background: var(--green);
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--dark-green);
+}
+
+.button.secondary {
+  background: white;
+  color: var(--dark-green);
+}
+
+.button.secondary:hover {
+  background: #edf5ef;
+}
+
+.button:disabled {
+  background: #f2f2f2;
+  color: #555;
+  border-color: #aaa;
+  cursor: default;
+}
+
+a {
+  color: var(--dark-green);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #bd8300;
+  outline-offset: 4px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+.help {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 18px;
+  font-size: 15px;
+}
+
+.help p {
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  color: #555;
+  font-size: 14px;
+  padding: 12px 16px 30px;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin-top: 16px;
+    padding: 0 12px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .koala {
+    width: 100px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>Team Koality</header>
+
+<main>
+
+<section class="panel">
+  <div class="hero">
+    <div>
+      <h1>The Unpublished Module</h1>
+      <div class="subtitle">
+        Multi-Cache | SkySong, Scottsdale, Arizona
+      </div>
+    </div>
+
+    <img class="koala"
+         src="koala.png"
+         alt="Watercolour explorer koala with a magnifying glass"
+         onerror="this.hidden=true">
+  </div>
+
+  <div class="details">
+    <div class="detail">
+      <span class="detail-label">Difficulty</span>
+      <span class="detail-value">2.5 / 5</span>
+    </div>
+
+    <div class="detail">
+      <span class="detail-label">Terrain</span>
+      <span class="detail-value">1 / 5</span>
+    </div>
+
+    <div class="detail">
+      <span class="detail-label">Size</span>
+      <span class="detail-value">Micro</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel start">
+
+  <h2>
+    <svg class="flag" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 22V3"/>
+      <path d="M4 4c5-5 11 5 16 0v12c-5 5-11-5-16 0z"
+            fill="currentColor"/>
+    </svg>
+    Start here
+  </h2>
+
+  <div class="coordinates">
+    N 33° 27.837′ W 111° 55.358′
+  </div>
+
+  <a class="button"
+     href="https://www.google.com/maps/search/?api=1&amp;query=33.46395,-111.92263333"
+     target="_blank" rel="noopener noreferrer">
+    Open in Google Maps
+  </a>
+
+  <button class="button secondary"
+          id="copy-button"
+          type="button">
+    Copy coordinates
+  </button>
+
+  <div id="copy-status" role="status"
+       aria-live="polite"></div>
+
+</section>
+
+<section class="panel">
+
+  <h2>Geocache Description:</h2>
+
+  <p>
+    Welcome to SkySong, home to Arizona State University's
+    EdPlus offices. Building 3 houses a team of instructional
+    designers who serve as the architects of ASU Online's
+    learning experiences. Inspired by their work, this
+    five-stage Multi-Cache draws upon the
+    <strong>5E Instructional Model</strong>.
+  </p>
+
+  <p>
+    As you progress through each stage, you will experience
+    a different phase of the model. Each correct answer will
+    reveal the coordinates and instructions for the next stage.
+  </p>
+
+  <h3>Stage 1: Engage</h3>
+
+  <p>
+    The Engage phase invites learners to be curious,
+    activate prior knowledge, and notice something that
+    might otherwise go overlooked.
+  </p>
+
+  <p>
+    Named for the year Scottsdale was incorporated,
+    1951@SkySong is a co-working space that combines
+    1950s décor with contemporary collaboration and
+    communication technologies. At the posted coordinates,
+    you'll find a number above the ASU logo to the left
+    of a retro-style 1951SKYSONG logo. Enter the number
+    into the
+    <a href="https://www.certitudes.org/certitude?wp=W1C0WTX">
+      checker</a>
+    to reveal the next coordinates.
+  </p>
+
+  <a class="button"
+     href="https://www.certitudes.org/certitude?wp=W1C0WTX">
+    Check your answer
+  </a>
+
+  <div class="help">
+    <p><strong>Stuck?</strong>
+    Contact Shagun or Erica for a hint.</p>
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>Reflect, share &amp; win!</h2>
+
+  <p>
+    Done finding the microcache? Share your reflections
+    for a chance to win a prize. Reflections are entirely
+    optional!
+  </p>
+
+  <!-- Replace this button with the PDF link later. -->
+
+  <button class="button secondary" disabled>
+    Reflection Worksheet (PDF)
+  </button>
+
+</section>
+
+</main>
+
+<footer>Team Koality</footer>
+
+<script>
+const copyButton = document.getElementById("copy-button");
+const copyStatus = document.getElementById("copy-status");
+
+copyButton.addEventListener("click", async function () {
+  const coordinates = "N 33 27.837 W 111 55.358";
+
+  try {
+    await navigator.clipboard.writeText(coordinates);
+    copyButton.textContent = "Coordinates copied!";
+    copyStatus.textContent = "Copied to clipboard.";
+
+    setTimeout(function () {
+      copyButton.textContent = "Copy coordinates";
+      copyStatus.textContent = "";
+    }, 2500);
+
+  } catch (error) {
+    copyStatus.textContent =
+      "Please select and copy: " + coordinates;
+  }
+});
+</script>
+
+</body>
+</html>
