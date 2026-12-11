@@ -240,8 +240,31 @@ li {
   margin-bottom: 12px;
 }
 
+.slack-instructions li {
+  margin-bottom: 22px;
+}
+
+.slack-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 14px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.workflow-screenshot {
+  max-width: 100%;
+}
+
+.form-screenshot {
+  max-width: 420px;
+}
+
 .reflection-heading {
-  margin-top: 26px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
 }
 
 #copy-reflections {
@@ -283,6 +306,10 @@ footer {
   header {
     font-size: 17px;
     padding: 14px 16px;
+  }
+
+  .slack-screenshot {
+    margin-top: 12px;
   }
 }
 </style>
@@ -482,7 +509,7 @@ footer {
     This step is entirely optional!
   </p>
 
-  <ol type="a">
+  <ol type="a" class="slack-instructions">
 
     <li>
       Open the
@@ -494,16 +521,35 @@ footer {
     <li>
       Locate the <strong>most recent Team Koality EDL Support
       workflow.</strong> It is posted every Monday at 9:30 AM MST.
+
+      <img class="slack-screenshot workflow-screenshot"
+           src="slack-workflow.png"
+           alt="Team Koality EDL Support workflow in Slack,
+           with a green Contact us button beneath the message."
+           loading="lazy">
     </li>
 
     <li>
       Click <strong>Contact us.</strong> Under Type of support,
       select <strong>Other.</strong>
+
+      <img class="slack-screenshot form-screenshot"
+           src="slack-other.png"
+           alt="EDL Support Form with the Type of support
+           dropdown expanded and Other highlighted in blue."
+           loading="lazy">
     </li>
 
     <li>
       Paste the worksheet text and your responses into
       the text box, then click <strong>Submit.</strong>
+
+      <img class="slack-screenshot form-screenshot"
+           src="slack-form.png"
+           alt="EDL Support Form showing the What would you
+           like to share text box and the green Submit button
+           in the bottom-right corner."
+           loading="lazy">
     </li>
 
   </ol>
@@ -632,16 +678,12 @@ document.getElementById(
 });
 
 async function copyText(text, button, status, success) {
-  const originalLabel = button.textContent.trim();
-
   try {
     await navigator.clipboard.writeText(text);
 
-    button.textContent = "Copied!";
     status.textContent = success;
 
     setTimeout(function() {
-      button.textContent = originalLabel;
       status.textContent = "";
     }, 2500);
 
