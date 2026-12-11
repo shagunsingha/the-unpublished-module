@@ -36,29 +36,77 @@ header {
 
 main {
   max-width: 900px;
-  margin: 28px auto;
+  margin: 24px auto;
   padding: 0 16px;
+}
+
+.tabs {
+  display: flex;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px 5px 0 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabs button {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: white;
+  color: #555;
+  font: inherit;
+  font-weight: bold;
+  padding: 15px 6px;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  color: var(--dark-green);
+  border-bottom-color: var(--green);
+  background: #edf5ef;
 }
 
 .panel {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 5px;
+  border-top: 0;
+  border-radius: 0 0 5px 5px;
   padding: 26px;
-  margin-bottom: 18px;
 }
 
-.hero {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+.introduction {
+  padding: 0;
+  overflow: hidden;
 }
 
-.koala {
-  width: 145px;
-  max-width: 30%;
+.handout {
+  position: relative;
+  width: 100%;
+}
+
+.handout img {
+  display: block;
+  width: 100%;
   height: auto;
+}
+
+.adventure-link {
+  position: absolute;
+  left: 63%;
+  top: 9%;
+  width: 34%;
+  height: 19%;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.adventure-link:hover {
+  background: rgba(84, 108, 48, 0.06);
 }
 
 h1 {
@@ -87,9 +135,10 @@ h3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  padding-top: 20px;
+  padding: 20px 0;
   margin-top: 20px;
   border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .detail {
@@ -109,6 +158,9 @@ h3 {
 
 .start {
   text-align: center;
+  padding: 26px 0;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--border);
 }
 
 .flag {
@@ -160,46 +212,77 @@ h3 {
   background: #edf5ef;
 }
 
-.button:disabled {
-  background: #f2f2f2;
-  color: #555;
-  border-color: #aaa;
-  cursor: default;
-}
-
 a {
   color: var(--dark-green);
+}
+
+a.button {
+  color: white;
 }
 
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid #bd8300;
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 p {
   margin: 0 0 16px;
 }
 
+ol {
+  padding-left: 24px;
+  margin: 16px 0;
+}
+
+li {
+  padding-left: 3px;
+  margin-bottom: 12px;
+}
+
+.reflection-heading {
+  margin-top: 26px;
+}
+
+#copy-reflections {
+  margin-top: 24px;
+}
+
+.status {
+  text-align: center;
+  color: var(--dark-green);
+  font-size: 14px;
+}
+
 footer {
   text-align: center;
   color: #555;
   font-size: 14px;
-  padding: 12px 16px 30px;
+  padding: 0 16px 30px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 @media (max-width: 600px) {
   main {
-    margin-top: 16px;
-    padding: 0 12px;
+    margin-top: 12px;
+    padding: 0 10px;
   }
 
-  .panel {
+  .panel:not(.introduction) {
     padding: 20px;
   }
 
-  .koala {
-    width: 100px;
+  .tabs button {
+    font-size: 13px;
+    padding: 14px 4px;
+  }
+
+  header {
+    font-size: 17px;
+    padding: 14px 16px;
   }
 }
 </style>
@@ -211,22 +294,79 @@ footer {
 
 <main>
 
-<section class="panel">
-  <div class="hero">
-    <div>
-      <h1>The Unpublished Module</h1>
-      <div class="subtitle">
-        Multi-Cache | SkySong, Scottsdale, Arizona
-      </div>
-    </div>
+<nav class="tabs"
+     role="tablist"
+     aria-label="Workshop sections">
 
-    <img class="koala"
-         src="koala.png"
-         alt="Watercolour explorer koala with a magnifying glass"
-         onerror="this.hidden=true">
+  <button id="tab-0"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-0">
+    Introduction
+  </button>
+
+  <button id="tab-1"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-1"
+          tabindex="-1">
+    Geocache
+  </button>
+
+  <button id="tab-2"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-2"
+          tabindex="-1">
+    Reflections (optional)
+  </button>
+
+</nav>
+
+<!-- INTRODUCTION TAB -->
+
+<section class="panel introduction"
+         id="panel-0"
+         role="tabpanel"
+         aria-labelledby="tab-0">
+
+  <div class="handout">
+
+    <img src="GeoCaching%20handout-2.png"
+         width="1024"
+         height="1448"
+         alt="The Unpublished Module. Your Adventure Awaits!
+         What you'll need: a smartphone, internet access,
+         a pen to sign the logbook, a small trinket to trade
+         (optional). GPS coordinates are your best friend.">
+
+    <button class="adventure-link"
+            id="begin-adventure"
+            type="button"
+            aria-label="Your Adventure Awaits! Open the Geocache tab"
+            title="Begin your adventure">
+    </button>
+
+  </div>
+
+</section>
+
+<!-- GEOCACHE TAB -->
+
+<section class="panel"
+         id="panel-1"
+         role="tabpanel"
+         aria-labelledby="tab-1"
+         hidden>
+
+  <h1>The Unpublished Module</h1>
+
+  <div class="subtitle">
+    Multi-Cache | SkySong, Scottsdale, Arizona
   </div>
 
   <div class="details">
+
     <div class="detail">
       <span class="detail-label">Difficulty</span>
       <span class="detail-value">2.5 / 5</span>
@@ -241,45 +381,51 @@ footer {
       <span class="detail-label">Size</span>
       <span class="detail-value">Micro</span>
     </div>
-  </div>
-</section>
 
-<section class="panel start">
-
-  <h2>
-    <svg class="flag" viewBox="0 0 24 24"
-         fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 22V3"/>
-      <path d="M4 4c5-5 11 5 16 0v12c-5 5-11-5-16 0z"
-            fill="currentColor"/>
-    </svg>
-    Start here
-  </h2>
-
-  <div class="coordinates">
-    N 33° 27.837′ W 111° 55.358′
   </div>
 
-  <a class="button"
-     href="https://www.google.com/maps/search/?api=1&amp;query=33.46395,-111.92263333"
-     target="_blank" rel="noopener noreferrer">
-    Open in Google Maps
-  </a>
+  <div class="start">
 
-  <button class="button secondary"
-          id="copy-button"
-          type="button">
-    Copy coordinates
-  </button>
+    <h2>
+      <svg class="flag"
+           viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+        <path d="M4 22V3"/>
+        <path d="M4 4c5-5 11 5 16 0v12c-5 5-11-5-16 0z"
+              fill="currentColor"/>
+      </svg>
+      Start here
+    </h2>
 
-  <div id="copy-status" role="status"
-       aria-live="polite"></div>
+    <div class="coordinates">
+      N 33° 27.837′ W 111° 55.358′
+    </div>
 
-</section>
+    <a class="button"
+       href="https://www.google.com/maps/search/?api=1&amp;query=33.46395,-111.92263333"
+       target="_blank"
+       rel="noopener noreferrer">
+      Open in Google Maps
+    </a>
 
-<section class="panel">
+    <button class="button secondary"
+            id="copy-coordinates"
+            type="button">
+      Copy coordinates
+    </button>
+
+    <div class="status"
+         id="coordinate-status"
+         role="status"
+         aria-live="polite">
+    </div>
+
+  </div>
 
   <h2>Geocache Description:</h2>
 
@@ -314,57 +460,231 @@ footer {
     you'll find a number above the ASU logo to the left
     of a retro-style 1951SKYSONG logo. Enter the number
     into the
-    <a href="https://www.certitudes.org/certitude?wp=W1C0WTX">checker</a>
+    <a href="https://www.certitudes.org/certitude?wp=W1C0WTX"
+       target="_blank"
+       rel="noopener noreferrer">checker</a>
     to reveal the next coordinates.
   </p>
 
 </section>
 
-<section class="panel">
+<!-- REFLECTIONS TAB -->
 
-  <h2>Reflect, share &amp; win!</h2>
+<section class="panel"
+         id="panel-2"
+         role="tabpanel"
+         aria-labelledby="tab-2"
+         hidden>
 
   <p>
-    After finding the microcache, you may share your reflections
-    for a chance to win a prize. This step is entirely optional!
+    After finding the microcache, you may share your
+    reflections for a chance to win a prize.
+    This step is entirely optional!
   </p>
 
-  <!-- Replace this button with the PDF link later. -->
+  <ol type="a">
 
-  <button class="button secondary" disabled>
-    Reflection Worksheet (PDF)
+    <li>
+      Open the
+      <a href="https://asu.enterprise.slack.com/archives/G016SN33GSU"
+         target="_blank"
+         rel="noopener noreferrer">#edl_id_lounge Slack channel</a>.
+    </li>
+
+    <li>
+      Locate the <strong>most recent Team Koality EDL Support
+      workflow.</strong> It is posted every Monday at 9:30 AM MST.
+    </li>
+
+    <li>
+      Click <strong>Contact us.</strong> Under Type of support,
+      select <strong>Other.</strong>
+    </li>
+
+    <li>
+      Paste the worksheet text and your responses into
+      the text box, then click <strong>Submit.</strong>
+    </li>
+
+  </ol>
+
+  <h2 class="reflection-heading">Reflections</h2>
+
+  <div id="reflection-questions">
+
+    <strong>Reflections from Geocaching Workshop</strong>
+
+    <ol>
+
+      <li>
+        How did engaging with familiar surroundings through
+        play and exploration influence what you noticed,
+        questioned, or discovered?
+      </li>
+
+      <li>
+        What might you carry forward from this experience
+        into your own instructional design practice?
+      </li>
+
+      <li>
+        Now that you have explored how geocaching can be
+        experienced both in person and virtually, how might
+        you incorporate geocaching or location-based learning
+        into your own courses?
+      </li>
+
+    </ol>
+
+  </div>
+
+  <button class="button secondary"
+          id="copy-reflections"
+          type="button">
+    Copy reflection questions
   </button>
+
+  <div class="status"
+       id="reflection-status"
+       role="status"
+       aria-live="polite">
+  </div>
 
 </section>
 
 </main>
 
-<footer>
+<footer id="geocache-footer" hidden>
   <strong>Still stuck after your first attempt?</strong>
   Contact Shagun for a hint.
 </footer>
 
-<script>
-const copyButton = document.getElementById("copy-button");
-const copyStatus = document.getElementById("copy-status");
+<footer id="reflection-footer" hidden>
+  <strong>Questions?</strong>
+  Contact Shagun on Slack.
+</footer>
 
-copyButton.addEventListener("click", async function () {
-  const coordinates = "N 33 27.837 W 111 55.358";
+<script>
+const tabs = Array.from(
+  document.querySelectorAll('[role="tab"]')
+);
+
+function selectTab(index, moveFocus = false) {
+  tabs.forEach(function(tab, i) {
+    const selected = i === index;
+
+    tab.setAttribute(
+      "aria-selected",
+      String(selected)
+    );
+
+    tab.tabIndex = selected ? 0 : -1;
+
+    document.getElementById(
+      "panel-" + i
+    ).hidden = !selected;
+  });
+
+  document.getElementById(
+    "geocache-footer"
+  ).hidden = index !== 1;
+
+  document.getElementById(
+    "reflection-footer"
+  ).hidden = index !== 2;
+
+  window.scrollTo(0, 0);
+
+  if (moveFocus) {
+    tabs[index].focus();
+  }
+}
+
+tabs.forEach(function(tab, index) {
+  tab.addEventListener("click", function() {
+    selectTab(index);
+  });
+
+  tab.addEventListener("keydown", function(event) {
+    let next = index;
+
+    if (event.key === "ArrowRight") {
+      next = (index + 1) % tabs.length;
+    } else if (event.key === "ArrowLeft") {
+      next = (index + tabs.length - 1) % tabs.length;
+    } else if (event.key === "Home") {
+      next = 0;
+    } else if (event.key === "End") {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    selectTab(next, true);
+  });
+});
+
+document.getElementById(
+  "begin-adventure"
+).addEventListener("click", function() {
+  selectTab(1, true);
+});
+
+async function copyText(text, button, status, success) {
+  const originalLabel = button.textContent.trim();
 
   try {
-    await navigator.clipboard.writeText(coordinates);
-    copyButton.textContent = "Coordinates copied!";
-    copyStatus.textContent = "Copied to clipboard.";
+    await navigator.clipboard.writeText(text);
 
-    setTimeout(function () {
-      copyButton.textContent = "Copy coordinates";
-      copyStatus.textContent = "";
+    button.textContent = "Copied!";
+    status.textContent = success;
+
+    setTimeout(function() {
+      button.textContent = originalLabel;
+      status.textContent = "";
     }, 2500);
 
   } catch (error) {
-    copyStatus.textContent =
-      "Please select and copy: " + coordinates;
+    status.textContent =
+      "Please select and copy the text above manually.";
   }
+}
+
+document.getElementById(
+  "copy-coordinates"
+).addEventListener("click", function() {
+  copyText(
+    "N 33 27.837 W 111 55.358",
+    this,
+    document.getElementById("coordinate-status"),
+    "Coordinates copied to clipboard."
+  );
+});
+
+document.getElementById(
+  "copy-reflections"
+).addEventListener("click", function() {
+
+  const questions = Array.from(
+    document.querySelectorAll(
+      "#reflection-questions li"
+    )
+  ).map(function(item, index) {
+    return (index + 1) + ". " +
+      item.textContent.replace(/\s+/g, " ").trim();
+  });
+
+  const text =
+    "Reflections from Geocaching Workshop\n\n" +
+    questions.join("\n\n");
+
+  copyText(
+    text,
+    this,
+    document.getElementById("reflection-status"),
+    "Reflection questions copied to clipboard."
+  );
 });
 </script>
 
